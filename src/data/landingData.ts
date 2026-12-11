@@ -284,6 +284,8 @@ export const topicChips: { label: string; href: string }[] = [
   { label: "#02 Hoa hồng & Đèn trời 3D", href: "/templates/card-02-second-gift" },
   { label: "#03 Chuyện tình 55 trang", href: "/templates/card-03-third-gift" },
   { label: "#04 Vé hẹn hò", href: "/templates/thiep-3" },
+  { label: "#14 Giáng Sinh 4 Màn 3D", href: "/templates/christmas-quartet-09" },
+  { label: "#15 Sinh Nhật 3D Bánh Kem", href: "/templates/birthday-card-70" },
   { label: "#05 – #13 (Ra mắt 24/11)", href: "/products" },
 ];
 

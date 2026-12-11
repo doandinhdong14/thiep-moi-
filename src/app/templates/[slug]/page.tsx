@@ -68,7 +68,9 @@ export default function TemplateDemoPage({
   const isAutoDemoTemplate =
     template.slug === "card-01-first-gift" ||
     template.slug === "card-02-second-gift" ||
-    template.slug === "card-03-third-gift";
+    template.slug === "card-03-third-gift" ||
+    template.slug === "christmas-quartet-09" ||
+    template.slug === "birthday-card-70";
 
   if (isEmbed) {
     return (

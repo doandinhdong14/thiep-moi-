@@ -109,6 +109,8 @@ export const TEMPLATE_PREVIEW_SLUGS = new Set([
   "thiep-10",
   "thiep-giang-sinh",
   "thiep-xmas",
+  "christmas-quartet-09",
+  "birthday-card-70",
 ]);
 
 export function resolveTemplatePreviewImage(slug?: string, demoUrl?: string): string | undefined {
@@ -398,6 +400,50 @@ const RAW_CATALOG_PRODUCTS: CatalogProduct[] = [
       interaction: "Mở nơ bung nắp quà, nhạc Noel ngân vang, gửi gắm lời chúc an lành",
       sharing: "Chia sẻ thiệp qua link hoặc in mã QR đính kèm quà tặng thực tế",
       compatibility: "Hoạt động mượt mà trên mọi thiết bị",
+    },
+  },
+  {
+    id: "prod-christmas-quartet-09",
+    slug: "christmas-quartet-09",
+    title: "Lịch Kỷ Niệm & Vũ Trụ Tuyết Santa (4 Màn 3D) 🎄",
+    coverImage: "/cards/christmas-quartet-09/cover.webp",
+    price: 0,
+    compareAtPrice: 50000,
+    category: "Kỷ niệm",
+    categorySlug: "ky-niem",
+    demoUrl: "/templates/christmas-quartet-09",
+    guideUrl: "/occasions/love-anniversary",
+    videoGuideUrl: "https://youtube.com",
+    available: true,
+    description:
+      "Thiệp Giáng Sinh 4 màn đồng bộ độc quyền: Lịch xé đếm ngược trái tim (Card 9) → Cây thông ASCII 3D xoay 360° (Card 13) → Bưu thiếp Ông Già Noel mở dấu bưu điện (Card 21) → Vũ trụ lời chúc & ảnh kỷ niệm tuyết rơi 3D (Card 25). Chỉnh 1 lần đồng bộ cả 4 màn!",
+    specs: {
+      design: "4 màn đồng bộ: Lịch xé 3D, Cây thông ASCII 3D, Bưu thiếp Santa & Vũ trụ tuyết 3D",
+      interaction: "Sửa lời chúc, tên người gửi/nhận, ngày lịch, thêm tới 12 ảnh kỷ niệm, chọn chủ đề màu & nhạc nền",
+      sharing: "Link mở thiệp riêng tư sạch 100% không quảng cáo kèm mã QR trang trí cao cấp",
+      compatibility: "Mượt mà 60fps trên mọi điện thoại iOS, Android và máy tính",
+    },
+  },
+  {
+    id: "prod-birthday-card-70",
+    slug: "birthday-card-70",
+    title: "Thiệp Sinh Nhật: Khối Ảnh 3D & Bánh Kem 🎂",
+    coverImage: "/previews/birthday-card-70.webp",
+    price: 0,
+    compareAtPrice: 50000,
+    category: "Sinh nhật",
+    categorySlug: "sinh-nhat",
+    demoUrl: "/templates/birthday-card-70",
+    guideUrl: "/occasions/personal-birthday",
+    videoGuideUrl: "https://youtube.com",
+    available: true,
+    description:
+      "Thiệp sinh nhật 5 màn 3D tương tác: Khối ảnh đôi 3D xoay mở → Bánh kem 2 tầng phủ ảnh & thổi nến → Vuốt cắt bánh tách 8 lát 3D → Thư giấy xé viền gõ chữ → Pháo tim sao & đường hầm Polaroid 3D. Tùy chỉnh chữ, tối đa 12 ảnh kỷ niệm, chủ đề màu & nhạc nền.",
+    specs: {
+      design: "5 màn 3D đồng bộ: Khối ảnh đôi, Bánh kem 2 tầng, Vuốt cắt bánh, Thư xé viền & Đường hầm Polaroid",
+      interaction: "Thổi tắt nến, vuốt cắt 8 lát bánh 3D, chỉnh lời chúc, ảnh kỷ niệm, bảng màu & nhạc nền",
+      sharing: "Link mở thiệp riêng tư sạch 100% không quảng cáo kèm mã QR trang trí cao cấp",
+      compatibility: "Tối ưu mượt mà cả cảm ứng điện thoại và chuột máy tính",
     },
   },
 

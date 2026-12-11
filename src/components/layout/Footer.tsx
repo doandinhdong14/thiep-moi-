@@ -125,6 +125,16 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/templates/christmas-quartet-09" className="hover:text-rose-400 transition-colors">
+                  #14 · Giáng Sinh 4 Màn 3D
+                </Link>
+              </li>
+              <li>
+                <Link href="/templates/birthday-card-70" className="hover:text-rose-400 transition-colors">
+                  #15 · Sinh Nhật 3D Bánh Kem
+                </Link>
+              </li>
+              <li>
                 <Link href="/products" className="hover:text-rose-400 transition-colors text-amber-300/90">
                   #05 – #13 · Ra mắt 24/11
                 </Link>

@@ -1,0 +1,42 @@
+{
+  "manifestVersion": 1,
+  "id": "christmas-quartet-09",
+  "name": "Thiệp 9: Lịch Kỷ Niệm & Vũ Trụ Tuyết Santa (Card 9 • 13 • 21 • 25)",
+  "version": "1.0.0",
+  "configVersion": 1,
+  "sourceCards": [
+    "9",
+    "13",
+    "21",
+    "25"
+  ],
+  "photoCards": [
+    "25"
+  ],
+  "description": "Thiệp Giáng Sinh 4 màn: Lịch xé đếm ngược trái tim (Card 9) → Cây thông ASCII 3D (Card 13) → Bưu thiếp Ông Già Noel (Card 21) → Vũ trụ lời chúc & ảnh kỷ niệm tuyết rơi 3D (Card 25). Đồng bộ ảnh & chỉnh chi tiết từng card.",
+  "tags": [
+    "Thiệp 4 màn",
+    "1-folder",
+    "giáng sinh",
+    "album 3d",
+    "card 9",
+    "card 13",
+    "card 21",
+    "card 25"
+  ],
+  "status": "approved",
+  "thumbnail": "./preview/fallback.svg",
+  "fallback": "./preview/fallback.svg",
+  "portable": true,
+  "peerDependencies": [
+    "react",
+    "react-dom",
+    "three",
+    "@react-three/fiber",
+    "@react-three/drei",
+    "lucide-react"
+  ],
+  "licenses": [
+    "MIT"
+  ]
+}

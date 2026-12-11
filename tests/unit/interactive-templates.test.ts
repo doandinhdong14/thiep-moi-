@@ -6,6 +6,16 @@ import { CATALOG_PRODUCTS } from "@/data/catalogData";
 import { buildCard01StageConfigs, CARD01_DEFAULT_BGM_URL } from "@/components/cards/card-01-first-gift/card01Mapper";
 import { buildCard02StageConfigs, CARD02_DEFAULT_BGM_URL } from "@/components/cards/card-02-second-gift/card02Mapper";
 import { buildCard03Config, CARD03_DEFAULT_BGM_URL } from "@/components/cards/card-03-third-gift/card03Mapper";
+import {
+  buildChristmasQuartet09Config,
+  CHRISTMAS_QUARTET_DEFAULT_BGM_URL,
+} from "@/components/cards/christmas-quartet-09/christmasQuartet09Mapper";
+import { resolveSynchronizedCards } from "@/components/cards/christmas-quartet-09/config";
+import {
+  buildBirthdayCard70Config,
+  BIRTHDAY_CARD_70_DEFAULT_BGM_URL,
+} from "@/components/cards/birthday-card-70/birthdayCard70Mapper";
+import { resolveSynchronizedCards as resolveBirthdayCard70Sync } from "@/components/cards/birthday-card-70/config";
 import prisma from "@/lib/prisma";
 
 const NEW_CARD_SLUGS = [
@@ -337,6 +347,239 @@ describe("Card #03 (card-03-third-gift) Flowtime 55-Page Integration Tests", () 
     expect(defaultBgmMapped.musicUrl).toBe(CARD03_DEFAULT_BGM_URL);
 
     const mutedMapped = buildCard03Config({
+      ...demo,
+      features: { ...demo.features, backgroundMusicUrl: null },
+    });
+    expect(mutedMapped.musicUrl).toBeNull();
+  });
+});
+
+describe("Card #14 (christmas-quartet-09) 4-Stage Christmas Integration Tests", () => {
+  it("should be registered as #14 (unlocked) in TEMPLATES_REGISTRY, CATALOG_PRODUCTS, and SQLite DB", async () => {
+    const meta = TEMPLATES_REGISTRY["christmas-quartet-09"];
+    expect(meta).toBeDefined();
+    expect(meta.numberCode).toBe("#14");
+    expect(meta.displayOrder).toBe(14);
+    expect(meta.isLocked).toBe(false);
+
+    const product = CATALOG_PRODUCTS.find((p) => p.slug === "christmas-quartet-09");
+    expect(product).toBeDefined();
+    expect(product?.numberCode).toBe("#14");
+    expect(product?.isLocked).toBe(false);
+    expect(product?.price).toBe(0);
+    expect(product?.demoUrl).toBe("/templates/christmas-quartet-09");
+
+    const dbTemplate = await prisma.template.findUnique({
+      where: { slug: "christmas-quartet-09" },
+      include: { versions: true },
+    });
+    expect(dbTemplate).toBeDefined();
+    expect(dbTemplate?.slug).toBe("christmas-quartet-09");
+    expect(dbTemplate?.versions.length).toBeGreaterThanOrEqual(1);
+  });
+
+  it("should have required static assets and preview image on disk", () => {
+    const root = process.cwd();
+    expect(fs.existsSync(path.join(root, "public", "previews", "christmas-quartet-09.webp"))).toBe(true);
+    expect(fs.existsSync(path.join(root, "public", "cards", "christmas-quartet-09", "cover.webp"))).toBe(true);
+    expect(fs.existsSync(path.join(root, "public", "cards", "christmas-quartet-09", "letter.webp"))).toBe(true);
+    expect(fs.existsSync(path.join(root, "public", "audio", "christmas-bell.wav"))).toBe(true);
+  });
+
+  it("should sync customizable text, names, photos, wishes, theme, and music across all 4 stages", () => {
+    const demo = getTemplateDemoContent("christmas-quartet-09");
+    const custom = {
+      ...demo,
+      title: "NOEL AN LÀNH",
+      subtitle: "ĐÊM ĐÔNG ẤM ÁP BÊN NHAU",
+      message: "Chúc em một mùa Giáng sinh thật ngọt ngào và bình yên!",
+      people: [
+        { role: "sender", displayName: "Minh Quân" },
+        { role: "recipient", displayName: "Thảo Vy" },
+      ],
+      coverImageUrl: "/uploads/noel-1.jpg",
+      galleryUrls: ["/uploads/noel-2.jpg", "/uploads/noel-3.jpg"],
+      loveMessages: ["Giáng sinh hạnh phúc", "Mãi bên nhau nhé"],
+      features: {
+        ...demo.features,
+        backgroundMusicUrl: "/uploads/noel-song.mp3",
+      },
+      christmasQuartet09: {
+        ...demo.christmasQuartet09,
+        theme: "aurora-emerald",
+        greetingTitle: "Gửi Thảo Vy thương mến,",
+        holdHintText: "Nhấn giữ con dấu để mở thư Noel",
+        card9StartDate: "2026-12-20",
+        card9TargetDate: "2026-12-25",
+        card9TargetLabel: "Đêm Noel Của Tụi Mình",
+        card13AsciiCharset: "festive",
+      },
+    };
+
+    const mapped = buildChristmasQuartet09Config(custom);
+    const synced = resolveSynchronizedCards(mapped.cardConfig);
+
+    expect(mapped.photos).toEqual([
+      "/uploads/noel-1.jpg",
+      "/uploads/noel-2.jpg",
+      "/uploads/noel-3.jpg",
+    ]);
+    expect(synced.syncedPhotos).toEqual([
+      "/uploads/noel-1.jpg",
+      "/uploads/noel-2.jpg",
+      "/uploads/noel-3.jpg",
+    ]);
+    expect(synced.card9.finalMessage).toBe("NOEL AN LÀNH ♥");
+    expect(synced.card9.startDate).toBe("2026-12-20");
+    expect(synced.card9.targetDate).toBe("2026-12-25");
+    expect(synced.card9.targetLabel).toBe("Đêm Noel Của Tụi Mình");
+    expect(synced.card13.titleText).toBe("NOEL AN LÀNH");
+    expect(synced.card13.subtitleText).toBe("ĐÊM ĐÔNG ẤM ÁP BÊN NHAU");
+    expect(synced.card13.asciiCharset).toBe("festive");
+    expect(synced.card21.senderName).toBe("Minh Quân");
+    expect(synced.card21.recipientName).toBe("Thảo Vy");
+    expect(synced.card21.greetingTitle).toBe("Gửi Thảo Vy thương mến,");
+    expect(synced.card21.letterMessage).toBe(
+      "Chúc em một mùa Giáng sinh thật ngọt ngào và bình yên!"
+    );
+    expect(synced.card21.holdHintText).toBe("Nhấn giữ con dấu để mở thư Noel");
+    expect(synced.card25.photos).toEqual([
+      "/uploads/noel-1.jpg",
+      "/uploads/noel-2.jpg",
+      "/uploads/noel-3.jpg",
+    ]);
+    expect(synced.card25.wishes).toContain("NOEL AN LÀNH");
+    expect(synced.card25.wishes).toContain("Giáng sinh hạnh phúc");
+    expect(synced.card25.wishes).toContain("Mãi bên nhau nhé");
+    expect(mapped.musicUrl).toBe("/uploads/noel-song.mp3");
+
+    // Default BGM fallback vs explicit removal
+    const defaultBgmMapped = buildChristmasQuartet09Config({
+      ...demo,
+      features: { ...demo.features, backgroundMusicUrl: undefined },
+    });
+    expect(defaultBgmMapped.musicUrl).toBe(CHRISTMAS_QUARTET_DEFAULT_BGM_URL);
+
+    const mutedMapped = buildChristmasQuartet09Config({
+      ...demo,
+      features: { ...demo.features, backgroundMusicUrl: null },
+    });
+    expect(mutedMapped.musicUrl).toBeNull();
+  });
+});
+
+describe("Card #15 (birthday-card-70) 5-Stage Birthday 3D Integration Tests", () => {
+  it("should be registered as #15 (unlocked) in TEMPLATES_REGISTRY, CATALOG_PRODUCTS, and SQLite DB", async () => {
+    const meta = TEMPLATES_REGISTRY["birthday-card-70"];
+    expect(meta).toBeDefined();
+    expect(meta.numberCode).toBe("#15");
+    expect(meta.displayOrder).toBe(15);
+    expect(meta.isLocked).toBe(false);
+    expect(meta.occasionKey).toBe("birthday");
+
+    const product = CATALOG_PRODUCTS.find((p) => p.slug === "birthday-card-70");
+    expect(product).toBeDefined();
+    expect(product?.numberCode).toBe("#15");
+    expect(product?.isLocked).toBe(false);
+    expect(product?.price).toBe(0);
+    expect(product?.categorySlug).toBe("sinh-nhat");
+    expect(product?.demoUrl).toBe("/templates/birthday-card-70");
+
+    const dbTemplate = await prisma.template.findUnique({
+      where: { slug: "birthday-card-70" },
+      include: { versions: true },
+    });
+    expect(dbTemplate).toBeDefined();
+    expect(dbTemplate?.slug).toBe("birthday-card-70");
+    expect(dbTemplate?.versions.length).toBeGreaterThanOrEqual(1);
+  });
+
+  it("should have required static assets and preview image on disk", () => {
+    const root = process.cwd();
+    expect(fs.existsSync(path.join(root, "public", "previews", "birthday-card-70.webp"))).toBe(true);
+    expect(fs.existsSync(path.join(root, "public", "cards", "birthday-card-70", "fallback.svg"))).toBe(true);
+    for (let i = 1; i <= 5; i++) {
+      expect(
+        fs.existsSync(path.join(root, "public", "cards", "birthday-card-70", "photos", `photo_${i}.jpg`))
+      ).toBe(true);
+    }
+    expect(fs.existsSync(path.join(root, "public", "audio", "romantic-musicbox.wav"))).toBe(true);
+  });
+
+  it("should sync customizable text, photos, theme, stage options, and music across all 5 stages", () => {
+    const demo = getTemplateDemoContent("birthday-card-70");
+    const custom = {
+      ...demo,
+      title: "Happy birthday Minh Anh",
+      message: "Chúc em tuổi mới thật nhiều niềm vui và hạnh phúc!",
+      people: [
+        { role: "celebrant", displayName: "Minh Anh" },
+        { role: "sender", displayName: "Hoàng Quân" },
+      ],
+      coverImageUrl: "/uploads/bd70-1.jpg",
+      galleryUrls: ["/uploads/bd70-2.jpg", "/uploads/bd70-3.jpg"],
+      features: {
+        ...demo.features,
+        backgroundMusicUrl: "/uploads/bd70-song.mp3",
+      },
+      birthdayCard70: {
+        ...demo.birthdayCard70,
+        theme: "sweet-strawberry-milk",
+        cakeHeadlineTop: "Chúc Mừng",
+        cakeHeadlineBottom: "Sinh Nhật",
+        letterTitle: "Gửi Minh Anh,",
+        cubeHintText: "Chạm để mở bánh kem",
+        blowButtonText: "Thổi ngay",
+        cutPromptText: "Vuốt cắt bánh nhé",
+        cutsRequired: 4,
+        showDecorStickers: false,
+        showPartyHat: false,
+        cubeAutoPeek: true,
+      },
+    };
+
+    const mapped = buildBirthdayCard70Config(custom);
+    const synced = resolveBirthdayCard70Sync(mapped.cardConfig);
+
+    expect(mapped.photos).toEqual([
+      "/uploads/bd70-1.jpg",
+      "/uploads/bd70-2.jpg",
+      "/uploads/bd70-3.jpg",
+    ]);
+    expect(synced.syncedPhotos).toEqual([
+      "/uploads/bd70-1.jpg",
+      "/uploads/bd70-2.jpg",
+      "/uploads/bd70-3.jpg",
+    ]);
+    expect(synced.card70.introTitle).toBe("Happy birthday Minh Anh");
+    expect(synced.card70.cakeHeadlineTop).toBe("Chúc Mừng");
+    expect(synced.card70.cakeHeadlineBottom).toBe("Sinh Nhật");
+    expect(synced.card70.letterTitle).toBe("Gửi Minh Anh,");
+    expect(synced.card70.letterMessage).toBe(
+      "Chúc em tuổi mới thật nhiều niềm vui và hạnh phúc!"
+    );
+    expect(synced.card70.cubeHintText).toBe("Chạm để mở bánh kem");
+    expect(synced.card70.blowButtonText).toBe("Thổi ngay");
+    expect(synced.card70.cutPromptText).toBe("Vuốt cắt bánh nhé");
+    expect(synced.card70.cutsRequired).toBe(4);
+    expect(synced.card70.showDecorStickers).toBe(false);
+    expect(synced.card70.showPartyHat).toBe(false);
+    expect(synced.card70.cubeAutoPeek).toBe(true);
+    expect(synced.card70.photos.map((p) => p.url)).toEqual([
+      "/uploads/bd70-1.jpg",
+      "/uploads/bd70-2.jpg",
+      "/uploads/bd70-3.jpg",
+    ]);
+    expect(mapped.musicUrl).toBe("/uploads/bd70-song.mp3");
+
+    // Default BGM fallback vs explicit removal
+    const defaultBgmMapped = buildBirthdayCard70Config({
+      ...demo,
+      features: { ...demo.features, backgroundMusicUrl: undefined },
+    });
+    expect(defaultBgmMapped.musicUrl).toBe(BIRTHDAY_CARD_70_DEFAULT_BGM_URL);
+
+    const mutedMapped = buildBirthdayCard70Config({
       ...demo,
       features: { ...demo.features, backgroundMusicUrl: null },
     });

@@ -117,6 +117,41 @@ export const InvitationContentSchema = z.object({
       photoCaptions: z.array(z.string()).optional(),
     })
     .optional(),
+  christmasQuartet09: z
+    .object({
+      headline: z.string().optional(),
+      greetingTitle: z.string().optional(),
+      holdHintText: z.string().optional(),
+      theme: z.string().optional(),
+      snowEnabled: z.boolean().optional(),
+      useFallbackIllustrations: z.boolean().optional(),
+      card9StartDate: z.string().optional(),
+      card9TargetDate: z.string().optional(),
+      card9TargetLabel: z.string().optional(),
+      card9FinalMessage: z.string().optional(),
+      card13TitleText: z.string().optional(),
+      card13SubtitleText: z.string().optional(),
+      card13AsciiCharset: z.string().optional(),
+    })
+    .optional(),
+  birthdayCard70: z
+    .object({
+      introTitle: z.string().optional(),
+      cakeHeadlineTop: z.string().optional(),
+      cakeHeadlineBottom: z.string().optional(),
+      cubeHintText: z.string().optional(),
+      blowButtonText: z.string().optional(),
+      cutPromptText: z.string().optional(),
+      letterTitle: z.string().optional(),
+      replayButtonText: z.string().optional(),
+      theme: z.string().optional(),
+      typingSpeed: z.number().optional(),
+      cutsRequired: z.number().optional(),
+      cubeAutoPeek: z.boolean().optional(),
+      showDecorStickers: z.boolean().optional(),
+      showPartyHat: z.boolean().optional(),
+    })
+    .optional(),
   blocks: z.array(BlockConfigSchema).default([]),
 });
 

@@ -22,7 +22,7 @@ import {
   createDefaultAdminTemplatesConfig,
 } from "@/lib/templates/adminConfig";
 
-describe("User Template Visibility, Sequential Numbering (#01-#13) & Admin Notes", () => {
+describe("User Template Visibility, Sequential Numbering (#01-#15) & Admin Notes", () => {
   const expectedSlugs = [
     "card-01-first-gift",
     "card-02-second-gift",
@@ -37,6 +37,8 @@ describe("User Template Visibility, Sequential Numbering (#01-#13) & Admin Notes
     "thiep-10",
     "thiep-giang-sinh",
     "thiep-xmas",
+    "christmas-quartet-09",
+    "birthday-card-70",
   ];
 
   const legacyHiddenSlugs = [
@@ -50,9 +52,9 @@ describe("User Template Visibility, Sequential Numbering (#01-#13) & Admin Notes
     "love-galaxy",
   ];
 
-  it("should expose ONLY the 13 user-provided templates by default in exact #01-#13 order", () => {
+  it("should expose ONLY the 15 user-provided templates by default in exact #01-#15 order", () => {
     const visible = getVisibleTemplates();
-    expect(visible).toHaveLength(13);
+    expect(visible).toHaveLength(15);
     expect(visible.map((t) => t.slug)).toEqual(expectedSlugs);
     expect(visible.map((t) => t.numberCode)).toEqual([
       "#01",
@@ -68,6 +70,8 @@ describe("User Template Visibility, Sequential Numbering (#01-#13) & Admin Notes
       "#11",
       "#12",
       "#13",
+      "#14",
+      "#15",
     ]);
 
     for (let i = 0; i < visible.length; i++) {
@@ -75,13 +79,15 @@ describe("User Template Visibility, Sequential Numbering (#01-#13) & Admin Notes
       expect(visible[i].title.startsWith(`#${String(i + 1).padStart(2, "0")} · `)).toBe(true);
     }
 
-    // #01-#04 open, #05 ("thiep-4" Gửi Em Một Vũ Trụ) and #06-#13 locked
+    // #01-#04, #14 and #15 open, #05 ("thiep-4" Gửi Em Một Vũ Trụ) and #06-#13 locked
     expect(isTemplateLocked("card-01-first-gift")).toBe(false);
     expect(isTemplateLocked("card-02-second-gift")).toBe(false);
     expect(isTemplateLocked("card-03-third-gift")).toBe(false);
     expect(isTemplateLocked("thiep-3")).toBe(false);
     expect(isTemplateLocked("thiep-4")).toBe(true);
     expect(isTemplateLocked("thiep-5")).toBe(true);
+    expect(isTemplateLocked("christmas-quartet-09")).toBe(false);
+    expect(isTemplateLocked("birthday-card-70")).toBe(false);
   });
 
   it("should hide all 8 legacy platform templates by default while keeping them in TEMPLATES_REGISTRY", () => {
@@ -113,15 +119,21 @@ describe("User Template Visibility, Sequential Numbering (#01-#13) & Admin Notes
     const categories = getVisibleCatalogCategories(CATALOG_PRODUCTS);
     expect(categories.map((c) => c.slug)).toEqual([
       "all",
+      "sinh-nhat",
       "hen-ho",
       "ky-niem",
       "valentine",
     ]);
 
     const collections = getVisibleCollections(CATALOG_PRODUCTS);
-    expect(collections.map((c) => c.slug)).toEqual(["hen-ho", "ky-niem", "valentine"]);
+    expect(collections.map((c) => c.slug)).toEqual([
+      "sinh-nhat",
+      "hen-ho",
+      "ky-niem",
+      "valentine",
+    ]);
     const sumCounts = collections.reduce((acc, c) => acc + c.productCount, 0);
-    expect(sumCounts).toBe(13);
+    expect(sumCounts).toBe(15);
   });
 
   it("should respect Admin visibility overrides consistently across templates and catalog", () => {
@@ -142,16 +154,18 @@ describe("User Template Visibility, Sequential Numbering (#01-#13) & Admin Notes
 
   it("should provide complete pre-seeded Admin notes & ordered inventory metadata", () => {
     const allOrdered = getAllTemplatesOrdered();
-    expect(allOrdered.slice(0, 13).map((t) => t.slug)).toEqual(expectedSlugs);
+    expect(allOrdered.slice(0, 15).map((t) => t.slug)).toEqual(expectedSlugs);
 
     const defaultCfg = createDefaultAdminTemplatesConfig();
     expect(DEFAULT_GENERAL_NOTES).toContain("#01");
-    expect(DEFAULT_GENERAL_NOTES).toContain("#13");
+    expect(DEFAULT_GENERAL_NOTES).toContain("#15");
     expect(DEFAULT_GENERAL_NOTES).toContain("card-01-first-gift");
     expect(DEFAULT_GENERAL_NOTES).toContain("card-02-second-gift");
     expect(DEFAULT_GENERAL_NOTES).toContain("card-03-third-gift");
     expect(DEFAULT_GENERAL_NOTES).toContain("thiep-3.html");
     expect(DEFAULT_GENERAL_NOTES).toContain("thiep-xmas.html");
+    expect(DEFAULT_GENERAL_NOTES).toContain("christmas-quartet-09");
+    expect(DEFAULT_GENERAL_NOTES).toContain("birthday-card-70");
 
     for (const entry of USER_TEMPLATE_SEQUENCE) {
       expect(defaultCfg.visibilityOverrides[entry.slug]).toBe(true);

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400">
+  <defs>
+    <linearGradient id="bg-9" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#05162d"/>
+      <stop offset="55%" stop-color="#142342"/>
+      <stop offset="100%" stop-color="#3a0d19"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#bg-9)"/>
+  <circle cx="90" cy="60" r="2.2" fill="#bae6fd" opacity="0.8"/>
+  <circle cx="550" cy="70" r="2.5" fill="#fef08a" opacity="0.85"/>
+  <circle cx="480" cy="45" r="1.8" fill="#ffffff" opacity="0.7"/>
+  <polygon points="320,58 265,205 375,205" fill="#10b981" opacity="0.85"/>
+  <polygon points="320,88 278,192 362,192" fill="#34d399" opacity="0.65"/>
+  <polygon points="320,42 325,52 336,53 328,60 330,71 320,65 310,71 312,60 304,53 315,52" fill="#fde047"/>
+  
+  <rect x="64" y="226" width="116" height="42" rx="10" fill="rgba(255,255,255,0.1)" stroke="rgba(253,224,71,0.45)" stroke-width="1.5"/>
+  <text x="122" y="252" text-anchor="middle" fill="#fef3c7" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Card 9</text>
+  <rect x="198" y="226" width="116" height="42" rx="10" fill="rgba(255,255,255,0.1)" stroke="rgba(253,224,71,0.45)" stroke-width="1.5"/>
+  <text x="256" y="252" text-anchor="middle" fill="#fef3c7" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Card 13</text>
+  <rect x="332" y="226" width="116" height="42" rx="10" fill="rgba(255,255,255,0.1)" stroke="rgba(253,224,71,0.45)" stroke-width="1.5"/>
+  <text x="390" y="252" text-anchor="middle" fill="#fef3c7" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Card 21</text>
+  <rect x="466" y="226" width="116" height="42" rx="10" fill="rgba(255,255,255,0.1)" stroke="rgba(253,224,71,0.45)" stroke-width="1.5"/>
+  <text x="524" y="252" text-anchor="middle" fill="#fef3c7" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Card 25</text>
+  <text x="320" y="316" text-anchor="middle" fill="#fef3c7" font-family="Georgia, serif" font-size="24" font-weight="bold">MERRY CHRISTMAS</text>
+  <text x="320" y="348" text-anchor="middle" fill="#bae6fd" font-family="system-ui, sans-serif" font-size="13">Thiệp 9 • 4 Màn Đồng Bộ • Card 9 • Card 13 • Card 21 • Card 25</text>
+</svg>

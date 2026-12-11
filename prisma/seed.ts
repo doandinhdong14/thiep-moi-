@@ -334,6 +334,30 @@ async function main() {
         blocks: ["cover", "intro_message", "response_question", "footer_cta"],
       },
     },
+    {
+      slug: "christmas-quartet-09",
+      title: "Thiệp 9: Lịch Kỷ Niệm & Vũ Trụ Tuyết Santa (Card 9 • 13 • 21 • 25) 🎄",
+      occasionSlug: "christmas-party",
+      isPremium: false,
+      definition: {
+        name: "Christmas Quartet 09",
+        style: "Lịch Xé 3D · Cây Thông ASCII · Bưu Thiếp Santa · Vũ Trụ Tuyết",
+        palette: { background: "#05162d", foreground: "#ffffff", accent: "#ff2e4c", muted: "#4cc9ff" },
+        blocks: ["cover", "intro_message", "gallery", "music_control", "footer_cta"],
+      },
+    },
+    {
+      slug: "birthday-card-70",
+      title: "Thiệp 15: Thiệp Sinh Nhật – Khối Ảnh 3D & Bánh Kem (Card 70) 🎂",
+      occasionSlug: "personal-birthday",
+      isPremium: false,
+      definition: {
+        name: "Birthday Card 70",
+        style: "Khối Ảnh 3D · Bánh Kem Thổi Nến · Cắt Bánh · Thư & Polaroid",
+        palette: { background: "#fde8ea", foreground: "#6b1c2a", accent: "#b83c4c", muted: "#f17a96" },
+        blocks: ["cover", "intro_message", "gallery", "music_control", "footer_cta"],
+      },
+    },
   ];
 
   for (const tpl of templatesData) {

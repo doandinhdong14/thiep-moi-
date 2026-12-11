@@ -11,6 +11,8 @@ import {
 import type { Card01Stage } from "@/components/cards/card-01-first-gift/Card01Player";
 import type { Card02Stage } from "@/components/cards/card-02-second-gift/Card02Player";
 import type { Card03Stage } from "@/components/cards/card-03-third-gift/Card03Player";
+import type { ChristmasQuartetStage } from "@/components/cards/christmas-quartet-09/ChristmasQuartetPlayer";
+import type { BirthdayCard70Stage } from "@/components/cards/birthday-card-70/BirthdayCard70Player";
 import CoverBlock from "./blocks/CoverBlock";
 
 const Card01Player = dynamic(
@@ -51,6 +53,32 @@ const Card03Player = dynamic(
     ),
   }
 );
+
+const ChristmasQuartetPlayer = dynamic(
+  () => import("@/components/cards/christmas-quartet-09/ChristmasQuartetPlayer"),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="w-full h-full min-h-[600px] bg-[#05162d] flex flex-col items-center justify-center text-sky-100/80 text-xs gap-2">
+        <div className="w-7 h-7 rounded-full border-2 border-rose-400/40 border-t-rose-400 animate-spin" />
+        <span>Đang chuẩn bị Thiệp Giáng Sinh 4 màn 3D...</span>
+      </div>
+    ),
+  }
+);
+
+const BirthdayCard70Player = dynamic(
+  () => import("@/components/cards/birthday-card-70/BirthdayCard70Player"),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="w-full h-full min-h-[600px] bg-[#fde8ea] flex flex-col items-center justify-center text-[#9d1c2c] text-xs gap-2">
+        <div className="w-7 h-7 rounded-full border-2 border-rose-400/40 border-t-rose-500 animate-spin" />
+        <span>Đang chuẩn bị Thiệp Sinh Nhật 3D...</span>
+      </div>
+    ),
+  }
+);
 import EnvelopeRevealBlock from "./blocks/EnvelopeRevealBlock";
 import IntroMessageBlock from "./blocks/IntroMessageBlock";
 import EventDetailsBlock from "./blocks/EventDetailsBlock";
@@ -74,6 +102,8 @@ interface TemplateRendererProps {
   card01Stage?: Card01Stage;
   card02Stage?: Card02Stage;
   card03Stage?: Card03Stage;
+  christmasQuartetStage?: ChristmasQuartetStage;
+  birthdayCard70Stage?: BirthdayCard70Stage;
 }
 
 export default function TemplateRenderer({
@@ -87,6 +117,8 @@ export default function TemplateRenderer({
   card01Stage,
   card02Stage,
   card03Stage,
+  christmasQuartetStage,
+  birthdayCard70Stage,
 }: TemplateRendererProps) {
   const isCard01 =
     templateSlug === "card-01-first-gift" || slug === "card-01-first-gift";
@@ -94,6 +126,10 @@ export default function TemplateRenderer({
     templateSlug === "card-02-second-gift" || slug === "card-02-second-gift";
   const isCard03 =
     templateSlug === "card-03-third-gift" || slug === "card-03-third-gift";
+  const isChristmasQuartet =
+    templateSlug === "christmas-quartet-09" || slug === "christmas-quartet-09";
+  const isBirthdayCard70 =
+    templateSlug === "birthday-card-70" || slug === "birthday-card-70";
 
   const effectiveTemplateSlug =
     (templateSlug && INTERACTIVE_TEMPLATE_URLS[templateSlug] ? templateSlug : undefined) ||
@@ -192,6 +228,40 @@ export default function TemplateRenderer({
           autoDemo={autoDemo}
           isPreview={isPreview}
           forcedStage={card03Stage}
+        />
+      </div>
+    );
+  }
+
+  if (isChristmasQuartet) {
+    return (
+      <div
+        className={`w-full bg-[#05162d] flex flex-col relative overflow-hidden ${
+          isPreview ? "h-full min-h-[600px]" : "min-h-[100dvh] h-[100dvh]"
+        }`}
+      >
+        <ChristmasQuartetPlayer
+          content={debouncedContent}
+          autoDemo={autoDemo}
+          isPreview={isPreview}
+          forcedStage={christmasQuartetStage}
+        />
+      </div>
+    );
+  }
+
+  if (isBirthdayCard70) {
+    return (
+      <div
+        className={`w-full bg-[#fde8ea] flex flex-col relative overflow-hidden ${
+          isPreview ? "h-full min-h-[600px]" : "min-h-[100dvh] h-[100dvh]"
+        }`}
+      >
+        <BirthdayCard70Player
+          content={debouncedContent}
+          autoDemo={autoDemo}
+          isPreview={isPreview}
+          forcedStage={birthdayCard70Stage}
         />
       </div>
     );

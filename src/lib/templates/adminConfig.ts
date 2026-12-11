@@ -47,6 +47,10 @@ export const DEFAULT_TEMPLATE_NOTES: Record<string, string> = {
     "Mẫu #12 (file gốc thiep-giang-sinh.html) — Thiệp Giáng Sinh Đêm Noel Diệu Kỳ: tuyết rơi 3D, hộp quà mở thư Noel, ảnh & nhạc nền.",
   "thiep-xmas":
     "Mẫu #13 (file gốc thiep-xmas.html) — Christmas Special Hộp Quà 3D: pháo tuyết Giáng Sinh, bưu thiếp Bắc Cực, ảnh & nhạc nền.",
+  "christmas-quartet-09":
+    "Mẫu #14 (christmas-quartet-09) — Thiệp Giáng Sinh 4 Màn Đồng Bộ (Lịch Xé 3D → Cây Thông ASCII 3D → Bưu Thiếp Santa → Vũ Trụ Tuyết & Ảnh Kỷ Niệm 3D): người dùng chỉnh sửa nội dung text, ngày lịch, thêm tối đa 12 ảnh kỷ niệm, lời chúc bay, chọn chủ đề màu & nhạc nền; demo tự chạy.",
+  "birthday-card-70":
+    "Mẫu #15 (birthday-card-70) — Thiệp Sinh Nhật Khối Ảnh 3D & Bánh Kem 5 Màn Đồng Bộ (Khối ảnh đôi 3D → Bánh kem thổi nến → Vuốt cắt bánh 8 lát → Thư giấy xé viền gõ chữ → Pháo tim sao & Đường hầm Polaroid 3D): người dùng chỉnh sửa tiêu đề, lời chúc, thêm tối đa 12 ảnh kỷ niệm, chọn chủ đề màu & nhạc nền; demo tự chạy.",
   "wedding-classic": "Mẫu gốc nền tảng (đã ẩn khỏi trang bán hàng công khai; giữ trong hệ thống để tương thích link cũ).",
   "wedding-floral": "Mẫu gốc nền tảng (đã ẩn khỏi trang bán hàng công khai).",
   "graduation-classic": "Mẫu gốc nền tảng (đã ẩn khỏi trang bán hàng công khai).",
@@ -60,7 +64,7 @@ export const DEFAULT_TEMPLATE_NOTES: Record<string, string> = {
 export const DEFAULT_GENERAL_NOTES = [
   "=== TỔNG HỢP CẤU HÌNH MẪU THIỆP & VẬN HÀNH ===",
   "",
-  "1. DANH SÁCH 13 MẪU CHÍNH THỨC (ĐÁNH SỐ #01 → #13):",
+  "1. DANH SÁCH MẪU CHÍNH THỨC (ĐÁNH SỐ #01 → #15):",
   "   - #01 | card-01-first-gift  | Card01Player.tsx                       | Thiệp Đầu Tiên – Bó Hoa & Vũ Trụ 3D (Mặc định)",
   "   - #02 | card-02-second-gift | Card02Player.tsx                       | Thiệp Thứ Hai – Hoa Hồng, Sao Băng & Đèn Trời 3D",
   "   - #03 | card-03-third-gift  | Card03Player.tsx                       | Thiệp Thứ Ba – Chuyện Tình 55 Trang & Trái Tim Flowtime",
@@ -73,7 +77,9 @@ export const DEFAULT_GENERAL_NOTES = [
   "   - #10 | thiep-9             | public/templates/thiep-9.html          | Vũ Điệu Cực Quang & Pha Lê 3D",
   "   - #11 | thiep-10            | public/templates/thiep-10.html         | Boarding Pass – Chuyến Bay Hạnh Phúc",
   "   - #12 | thiep-giang-sinh    | public/templates/thiep-giang-sinh.html | Thiệp Giáng Sinh – Đêm Noel Diệu Kỳ",
-  "   - #13 | thiep-xmas          | public/templates/thiep-xmas.html       | Christmas Special – Hộp Quà 3D",
+  "   - #13 | thiep-xmas           | public/templates/thiep-xmas.html       | Christmas Special – Hộp Quà 3D",
+  "   - #14 | christmas-quartet-09 | ChristmasQuartetPlayer.tsx             | Lịch Kỷ Niệm & Vũ Trụ Tuyết Santa (4 Màn 3D)",
+  "   - #15 | birthday-card-70     | BirthdayCard70Player.tsx               | Thiệp Sinh Nhật: Khối Ảnh 3D & Bánh Kem (5 Màn 3D)",
   "",
   "2. TRẠNG THÁI MẪU GỐC / MẪU MẪU CŨ:",
   "   - Toàn bộ 8 mẫu React mặc định (wedding-classic, wedding-floral, graduation-classic, graduation-playful, birthday-fun, birthday-minimal, love-letter, love-galaxy) và các thẻ mẫu phụ đã được ẨN khỏi Trang chủ, /products, /templates, /collections và /create.",

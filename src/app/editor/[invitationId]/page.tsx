@@ -22,6 +22,16 @@ import {
   CARD03_DEFAULT_CAPTIONS,
   CARD03_DEFAULT_TEXTS,
 } from "@/components/cards/card-03-third-gift/card03Mapper";
+import type { ChristmasQuartetStage } from "@/components/cards/christmas-quartet-09/ChristmasQuartetPlayer";
+import {
+  CHRISTMAS_QUARTET_DEFAULT_BGM_URL,
+  CHRISTMAS_QUARTET_DEFAULT_TEXTS,
+} from "@/components/cards/christmas-quartet-09/christmasQuartet09Mapper";
+import type { BirthdayCard70Stage } from "@/components/cards/birthday-card-70/BirthdayCard70Player";
+import {
+  BIRTHDAY_CARD_70_DEFAULT_BGM_URL,
+  BIRTHDAY_CARD_70_DEFAULT_TEXTS,
+} from "@/components/cards/birthday-card-70/birthdayCard70Mapper";
 import { TEMPLATES_REGISTRY, DEFAULT_TEMPLATE_SLUG } from "@/lib/templates/registry";
 import { InvitationContent } from "@/lib/templates/schema";
 import { findCatalogProductBySlug } from "@/data/catalogData";
@@ -98,6 +108,12 @@ function EditorContent({ invitationId }: { invitationId: string }) {
   const [card02AutoDemo, setCard02AutoDemo] = useState<boolean>(false);
   const [card03PreviewStage, setCard03PreviewStage] = useState<Card03Stage>("cover");
   const [card03AutoDemo, setCard03AutoDemo] = useState<boolean>(false);
+  const [christmasQuartetPreviewStage, setChristmasQuartetPreviewStage] =
+    useState<ChristmasQuartetStage>("card-9");
+  const [christmasQuartetAutoDemo, setChristmasQuartetAutoDemo] = useState<boolean>(false);
+  const [birthdayCard70PreviewStage, setBirthdayCard70PreviewStage] =
+    useState<BirthdayCard70Stage>("cube");
+  const [birthdayCard70AutoDemo, setBirthdayCard70AutoDemo] = useState<boolean>(false);
 
   // Modals
   const [isSuggestionOpen, setIsSuggestionOpen] = useState(false);
@@ -330,7 +346,10 @@ function EditorContent({ invitationId }: { invitationId: string }) {
     const isCard01Tpl = invitationMeta?.templateSlug === "card-01-first-gift";
     const isCard02Tpl = invitationMeta?.templateSlug === "card-02-second-gift";
     const isCard03Tpl = invitationMeta?.templateSlug === "card-03-third-gift";
-    const isMultiStageTpl = isCard01Tpl || isCard02Tpl || isCard03Tpl;
+    const isChristmasQuartetTpl = invitationMeta?.templateSlug === "christmas-quartet-09";
+    const isBirthdayCard70Tpl = invitationMeta?.templateSlug === "birthday-card-70";
+    const isMultiStageTpl =
+      isCard01Tpl || isCard02Tpl || isCard03Tpl || isChristmasQuartetTpl || isBirthdayCard70Tpl;
     const isCardUnlocked = invitationMeta?.status === "PUBLISHED";
     const activeCatalog = findCatalogProductBySlug(invitationMeta?.templateSlug);
     const isFreeTemplate = !activeCatalog || activeCatalog.price === 0;
@@ -512,7 +531,10 @@ function EditorContent({ invitationId }: { invitationId: string }) {
   const isCard01 = invitationMeta.templateSlug === "card-01-first-gift";
   const isCard02 = invitationMeta.templateSlug === "card-02-second-gift";
   const isCard03 = invitationMeta.templateSlug === "card-03-third-gift";
-  const isMultiStage3D = isCard01 || isCard02 || isCard03;
+  const isChristmasQuartet = invitationMeta.templateSlug === "christmas-quartet-09";
+  const isBirthdayCard70 = invitationMeta.templateSlug === "birthday-card-70";
+  const isMultiStage3D =
+    isCard01 || isCard02 || isCard03 || isChristmasQuartet || isBirthdayCard70;
   const catalogItem = findCatalogProductBySlug(invitationMeta.templateSlug);
   const isFreeProduct = !catalogItem || catalogItem.price === 0;
   const templateMeta = TEMPLATES_REGISTRY[invitationMeta.templateSlug] || TEMPLATES_REGISTRY[DEFAULT_TEMPLATE_SLUG];
@@ -1369,6 +1391,520 @@ function EditorContent({ invitationId }: { invitationId: string }) {
                   </div>
                 )}
 
+                {/* Christmas Quartet 09 (Thiệp #14 — 4 Màn Noel Đồng Bộ) dedicated fields */}
+                {isChristmasQuartet && (
+                  <div className="p-4 rounded-2xl bg-sky-50/75 border border-sky-200/80 space-y-3.5">
+                    <div className="flex items-start gap-2 text-xs text-slate-900">
+                      <Sparkles className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+                      <div>
+                        <p className="font-bold">
+                          Tùy chỉnh đồng bộ 4 Màn Giáng Sinh (Thiệp #14)
+                        </p>
+                        <p className="text-[11px] text-slate-600 mt-0.5 leading-relaxed">
+                          Tiêu đề, Phụ đề, Tên người gửi/nhận và Lời chúc ở trên được tự động đồng bộ sang Lịch xé 3D, Cây thông ASCII 3D, Bưu thiếp Santa và Vũ trụ tuyết 3D. Bạn có thể tinh chỉnh thêm từng màn bên dưới:
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <div>
+                        <label className="block text-[11px] font-semibold text-slate-700 mb-1">
+                          Chủ đề màu sắc đồng bộ 4 màn
+                        </label>
+                        <select
+                          value={content.christmasQuartet09?.theme ?? "classic-holiday"}
+                          onChange={(e) =>
+                            triggerDirty({
+                              ...content,
+                              christmasQuartet09: {
+                                ...content.christmasQuartet09,
+                                theme: e.target.value,
+                              },
+                            })
+                          }
+                          className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-rose-200"
+                        >
+                          <option value="classic-holiday">Giáng Sinh Cổ Điển</option>
+                          <option value="aurora-emerald">Bắc Cực Quang Ngọc Lục Bảo</option>
+                          <option value="warm-cocoa-gold">Lò Sưởi Ca Cao &amp; Vàng Kim</option>
+                          <option value="frost-moonlight">Băng Giá Ánh Trăng</option>
+                        </select>
+                      </div>
+                      <div>
+                        <label className="block text-[11px] font-semibold text-slate-700 mb-1">
+                          Bộ ký tự Cây thông ASCII (Màn 2)
+                        </label>
+                        <select
+                          value={
+                            content.christmasQuartet09?.card13AsciiCharset ??
+                            CHRISTMAS_QUARTET_DEFAULT_TEXTS.card13AsciiCharset
+                          }
+                          onChange={(e) =>
+                            triggerDirty({
+                              ...content,
+                              christmasQuartet09: {
+                                ...content.christmasQuartet09,
+                                card13AsciiCharset: e.target.value,
+                              },
+                            })
+                          }
+                          className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-rose-200"
+                        >
+                          <option value="classic">Cổ điển (* # + ~ . @)</option>
+                          <option value="code">Mã lập trình (0 1 &#123; &#125; &lt; &gt;)</option>
+                          <option value="festive">Lễ hội (✦ ❄ ★ ♥ *)</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                      <div>
+                        <label className="block text-[11px] font-semibold text-slate-700 mb-1">
+                          Ngày bắt đầu lịch (Màn 1)
+                        </label>
+                        <input
+                          type="date"
+                          value={
+                            content.christmasQuartet09?.card9StartDate ??
+                            CHRISTMAS_QUARTET_DEFAULT_TEXTS.card9StartDate
+                          }
+                          onChange={(e) =>
+                            triggerDirty({
+                              ...content,
+                              christmasQuartet09: {
+                                ...content.christmasQuartet09,
+                                card9StartDate: e.target.value,
+                              },
+                            })
+                          }
+                          className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-rose-200"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-[11px] font-semibold text-slate-700 mb-1">
+                          Ngày đích lịch (Màn 1)
+                        </label>
+                        <input
+                          type="date"
+                          value={
+                            content.christmasQuartet09?.card9TargetDate ??
+                            CHRISTMAS_QUARTET_DEFAULT_TEXTS.card9TargetDate
+                          }
+                          onChange={(e) =>
+                            triggerDirty({
+                              ...content,
+                              christmasQuartet09: {
+                                ...content.christmasQuartet09,
+                                card9TargetDate: e.target.value,
+                              },
+                            })
+                          }
+                          className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-rose-200"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-[11px] font-semibold text-slate-700 mb-1">
+                          Nhãn ngày đặc biệt
+                        </label>
+                        <input
+                          type="text"
+                          value={
+                            content.christmasQuartet09?.card9TargetLabel ??
+                            CHRISTMAS_QUARTET_DEFAULT_TEXTS.card9TargetLabel
+                          }
+                          onChange={(e) =>
+                            triggerDirty({
+                              ...content,
+                              christmasQuartet09: {
+                                ...content.christmasQuartet09,
+                                card9TargetLabel: e.target.value,
+                              },
+                            })
+                          }
+                          placeholder="Giáng Sinh An Lành"
+                          className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-rose-200"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <div>
+                        <label className="block text-[11px] font-semibold text-slate-700 mb-1">
+                          Lời chào đầu thư (Bưu thiếp Màn 3)
+                        </label>
+                        <input
+                          type="text"
+                          value={
+                            content.christmasQuartet09?.greetingTitle ??
+                            CHRISTMAS_QUARTET_DEFAULT_TEXTS.greetingTitle
+                          }
+                          onChange={(e) =>
+                            triggerDirty({
+                              ...content,
+                              christmasQuartet09: {
+                                ...content.christmasQuartet09,
+                                greetingTitle: e.target.value,
+                              },
+                            })
+                          }
+                          placeholder="Gửi người thương mến,"
+                          className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-rose-200"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-[11px] font-semibold text-slate-700 mb-1">
+                          Gợi ý nhấn giữ con dấu (Màn 3)
+                        </label>
+                        <input
+                          type="text"
+                          value={
+                            content.christmasQuartet09?.holdHintText ??
+                            CHRISTMAS_QUARTET_DEFAULT_TEXTS.holdHintText
+                          }
+                          onChange={(e) =>
+                            triggerDirty({
+                              ...content,
+                              christmasQuartet09: {
+                                ...content.christmasQuartet09,
+                                holdHintText: e.target.value,
+                              },
+                            })
+                          }
+                          placeholder="Giữ vào con dấu để mở thư"
+                          className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-rose-200"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <div>
+                        <label className="block text-[11px] font-semibold text-slate-700 mb-1">
+                          Lời chúc cuối lịch (để trống = theo Tiêu đề)
+                        </label>
+                        <input
+                          type="text"
+                          value={content.christmasQuartet09?.card9FinalMessage ?? ""}
+                          onChange={(e) =>
+                            triggerDirty({
+                              ...content,
+                              christmasQuartet09: {
+                                ...content.christmasQuartet09,
+                                card9FinalMessage: e.target.value,
+                              },
+                            })
+                          }
+                          placeholder="Để trống để đồng bộ Tiêu đề chính"
+                          className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-rose-200"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-[11px] font-semibold text-slate-700 mb-1">
+                          Tiêu đề cây thông (để trống = theo Tiêu đề)
+                        </label>
+                        <input
+                          type="text"
+                          value={content.christmasQuartet09?.card13TitleText ?? ""}
+                          onChange={(e) =>
+                            triggerDirty({
+                              ...content,
+                              christmasQuartet09: {
+                                ...content.christmasQuartet09,
+                                card13TitleText: e.target.value,
+                              },
+                            })
+                          }
+                          placeholder="Để trống để đồng bộ Tiêu đề chính"
+                          className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-rose-200"
+                        />
+                      </div>
+                    </div>
+
+                    <label className="flex items-center gap-2 text-xs text-slate-700 cursor-pointer pt-1">
+                      <input
+                        type="checkbox"
+                        checked={content.christmasQuartet09?.snowEnabled !== false}
+                        onChange={(e) =>
+                          triggerDirty({
+                            ...content,
+                            christmasQuartet09: {
+                              ...content.christmasQuartet09,
+                              snowEnabled: e.target.checked,
+                            },
+                          })
+                        }
+                        className="rounded border-slate-300 text-rose-600 focus:ring-rose-200"
+                      />
+                      <span>Bật hiệu ứng tuyết rơi đồng bộ cả 4 màn</span>
+                    </label>
+                  </div>
+                )}
+
+                {/* Birthday Card 70 (Thiệp #15 — Khối Ảnh 3D & Bánh Kem 5 Màn) dedicated fields */}
+                {isBirthdayCard70 && (
+                  <div className="p-4 rounded-2xl bg-rose-50/70 border border-rose-200/80 space-y-3.5">
+                    <div className="flex items-start gap-2 text-xs text-rose-950">
+                      <Sparkles className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+                      <div>
+                        <p className="font-bold">
+                          Tùy chỉnh đồng bộ 5 Màn Sinh Nhật 3D (Thiệp #15)
+                        </p>
+                        <p className="text-[11px] text-rose-800/85 mt-0.5 leading-relaxed">
+                          Tiêu đề chính ở trên tự động hiển thị phía trên Khối ảnh 3D, còn Lời chúc tâm tình sẽ chạy hiệu ứng gõ chữ trên Thư giấy xé viền. Bạn có thể tinh chỉnh thêm các màn bên dưới:
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <div>
+                        <label className="block text-[11px] font-semibold text-slate-700 mb-1">
+                          Chủ đề màu sắc đồng bộ 5 màn
+                        </label>
+                        <select
+                          value={content.birthdayCard70?.theme ?? "blush-ruby-classic"}
+                          onChange={(e) =>
+                            triggerDirty({
+                              ...content,
+                              birthdayCard70: {
+                                ...content.birthdayCard70,
+                                theme: e.target.value,
+                              },
+                            })
+                          }
+                          className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-rose-200"
+                        >
+                          <option value="blush-ruby-classic">Hồng Phấn Đỏ Ruby</option>
+                          <option value="sweet-strawberry-milk">Sữa Dâu Ngọt Ngào</option>
+                          <option value="peach-champagne-warm">Đào Mật &amp; Vàng Champagne</option>
+                          <option value="lavender-rose-dream">Oải Hương Hồng Mơ Mộng</option>
+                        </select>
+                      </div>
+                      <div>
+                        <label className="block text-[11px] font-semibold text-slate-700 mb-1">
+                          Tiêu đề trong lá thư giấy xé (Màn 4)
+                        </label>
+                        <input
+                          type="text"
+                          value={
+                            content.birthdayCard70?.letterTitle ??
+                            BIRTHDAY_CARD_70_DEFAULT_TEXTS.letterTitle
+                          }
+                          onChange={(e) =>
+                            triggerDirty({
+                              ...content,
+                              birthdayCard70: {
+                                ...content.birthdayCard70,
+                                letterTitle: e.target.value,
+                              },
+                            })
+                          }
+                          placeholder="Happy birthday"
+                          className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-rose-200"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <div>
+                        <label className="block text-[11px] font-semibold text-slate-700 mb-1">
+                          Chữ nổi dòng 1 trên bánh kem (Màn 2)
+                        </label>
+                        <input
+                          type="text"
+                          value={
+                            content.birthdayCard70?.cakeHeadlineTop ??
+                            BIRTHDAY_CARD_70_DEFAULT_TEXTS.cakeHeadlineTop
+                          }
+                          onChange={(e) =>
+                            triggerDirty({
+                              ...content,
+                              birthdayCard70: {
+                                ...content.birthdayCard70,
+                                cakeHeadlineTop: e.target.value,
+                              },
+                            })
+                          }
+                          placeholder="Happy"
+                          className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-rose-200"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-[11px] font-semibold text-slate-700 mb-1">
+                          Chữ nổi dòng 2 trên bánh kem (Màn 2)
+                        </label>
+                        <input
+                          type="text"
+                          value={
+                            content.birthdayCard70?.cakeHeadlineBottom ??
+                            BIRTHDAY_CARD_70_DEFAULT_TEXTS.cakeHeadlineBottom
+                          }
+                          onChange={(e) =>
+                            triggerDirty({
+                              ...content,
+                              birthdayCard70: {
+                                ...content.birthdayCard70,
+                                cakeHeadlineBottom: e.target.value,
+                              },
+                            })
+                          }
+                          placeholder="Birthday"
+                          className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-rose-200"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <div>
+                        <label className="block text-[11px] font-semibold text-slate-700 mb-1">
+                          Gợi ý chạm khối ảnh 3D (Màn 1)
+                        </label>
+                        <input
+                          type="text"
+                          value={
+                            content.birthdayCard70?.cubeHintText ??
+                            BIRTHDAY_CARD_70_DEFAULT_TEXTS.cubeHintText
+                          }
+                          onChange={(e) =>
+                            triggerDirty({
+                              ...content,
+                              birthdayCard70: {
+                                ...content.birthdayCard70,
+                                cubeHintText: e.target.value,
+                              },
+                            })
+                          }
+                          className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-rose-200"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-[11px] font-semibold text-slate-700 mb-1">
+                          Chữ trên nút thổi nến (Màn 2)
+                        </label>
+                        <input
+                          type="text"
+                          value={
+                            content.birthdayCard70?.blowButtonText ??
+                            BIRTHDAY_CARD_70_DEFAULT_TEXTS.blowButtonText
+                          }
+                          onChange={(e) =>
+                            triggerDirty({
+                              ...content,
+                              birthdayCard70: {
+                                ...content.birthdayCard70,
+                                blowButtonText: e.target.value,
+                              },
+                            })
+                          }
+                          className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-rose-200"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <div>
+                        <label className="block text-[11px] font-semibold text-slate-700 mb-1">
+                          Hướng dẫn vuốt cắt bánh (Màn 3)
+                        </label>
+                        <input
+                          type="text"
+                          value={
+                            content.birthdayCard70?.cutPromptText ??
+                            BIRTHDAY_CARD_70_DEFAULT_TEXTS.cutPromptText
+                          }
+                          onChange={(e) =>
+                            triggerDirty({
+                              ...content,
+                              birthdayCard70: {
+                                ...content.birthdayCard70,
+                                cutPromptText: e.target.value,
+                              },
+                            })
+                          }
+                          className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-rose-200"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-[11px] font-semibold text-slate-700 mb-1">
+                          Số nhát vuốt để cắt bánh (1–5)
+                        </label>
+                        <input
+                          type="number"
+                          min={1}
+                          max={5}
+                          value={
+                            content.birthdayCard70?.cutsRequired ??
+                            BIRTHDAY_CARD_70_DEFAULT_TEXTS.cutsRequired
+                          }
+                          onChange={(e) => {
+                            const val = Math.min(5, Math.max(1, Number(e.target.value) || 3));
+                            triggerDirty({
+                              ...content,
+                              birthdayCard70: {
+                                ...content.birthdayCard70,
+                                cutsRequired: val,
+                              },
+                            });
+                          }}
+                          className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-rose-200"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="flex flex-wrap gap-x-5 gap-y-2 pt-1">
+                      <label className="flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
+                        <input
+                          type="checkbox"
+                          checked={content.birthdayCard70?.showDecorStickers !== false}
+                          onChange={(e) =>
+                            triggerDirty({
+                              ...content,
+                              birthdayCard70: {
+                                ...content.birthdayCard70,
+                                showDecorStickers: e.target.checked,
+                              },
+                            })
+                          }
+                          className="rounded border-slate-300 text-rose-600 focus:ring-rose-200"
+                        />
+                        <span>Dây cờ &amp; sticker trang trí</span>
+                      </label>
+                      <label className="flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
+                        <input
+                          type="checkbox"
+                          checked={content.birthdayCard70?.showPartyHat !== false}
+                          onChange={(e) =>
+                            triggerDirty({
+                              ...content,
+                              birthdayCard70: {
+                                ...content.birthdayCard70,
+                                showPartyHat: e.target.checked,
+                              },
+                            })
+                          }
+                          className="rounded border-slate-300 text-rose-600 focus:ring-rose-200"
+                        />
+                        <span>Mũ tiệc kim tuyến trên chữ Happy</span>
+                      </label>
+                      <label className="flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
+                        <input
+                          type="checkbox"
+                          checked={Boolean(content.birthdayCard70?.cubeAutoPeek)}
+                          onChange={(e) =>
+                            triggerDirty({
+                              ...content,
+                              birthdayCard70: {
+                                ...content.birthdayCard70,
+                                cubeAutoPeek: e.target.checked,
+                              },
+                            })
+                          }
+                          className="rounded border-slate-300 text-rose-600 focus:ring-rose-200"
+                        />
+                        <span>Tự động hé mở khối ảnh 3D</span>
+                      </label>
+                    </div>
+                  </div>
+                )}
+
                 {/* Lock PIN for PIN-protected interactive cards */}
                 {(invitationMeta.templateSlug === "thiep-5" ||
                   invitationMeta.templateSlug === "thiep-6") && (
@@ -1522,7 +2058,7 @@ function EditorContent({ invitationId }: { invitationId: string }) {
               </div>
 
               {/* Box 2: Danh sách "Lời yêu thương" (Mưa chữ/Mưa lời chúc) */}
-              {!isCard03 && (
+              {!isCard03 && !isBirthdayCard70 && (
                 <div className="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200/80 shadow-xs space-y-4">
                 <div className="flex items-center justify-between">
                   <div>
@@ -1531,12 +2067,16 @@ function EditorContent({ invitationId }: { invitationId: string }) {
                       <span>
                         {isCard02
                           ? "Lời ước viết lên Đèn trời 3D (Chặng 3)"
+                          : isChristmasQuartet
+                          ? "Lời chúc bay trong Vũ trụ tuyết 3D (Màn 4)"
                           : "Lời yêu thương (Mưa chữ)"}
                       </span>
                     </h3>
                     <p className="text-[11px] text-slate-400 mt-0.5">
                       {isCard02
                         ? "Mỗi lần chạm bầu trời sẽ thả 1 chiếc đèn lồng mang lần lượt từng lời chúc này bay lên!"
+                        : isChristmasQuartet
+                        ? "Các câu chúc này sẽ bay lơ lửng cùng ảnh kỷ niệm trong bầu trời tuyết Giáng Sinh 3D!"
                         : "Những câu chúc này sẽ bay bổng và rơi xuống màn hình như mưa sao băng!"}
                     </p>
                   </div>
@@ -1711,6 +2251,10 @@ function EditorContent({ invitationId }: { invitationId: string }) {
                           ? "Album ảnh đồng bộ Hành trình kỷ niệm (Thẻ ảnh xòe • Hộp quà):"
                           : isCard03
                           ? "Album ảnh kỷ niệm lồng ghép vào 55 trang truyện:"
+                          : isChristmasQuartet
+                          ? "Album ảnh kỷ niệm đồng bộ vào Vũ trụ tuyết 3D (Màn 4):"
+                          : isBirthdayCard70
+                          ? "Album ảnh kỷ niệm đồng bộ Khối 3D, Bánh kem, Lá thư & Polaroid:"
                           : "Album ảnh kỷ niệm:"}
                       </label>
                       {isMultiStage3D && (
@@ -1769,7 +2313,7 @@ function EditorContent({ invitationId }: { invitationId: string }) {
                   </div>
 
                   {/* Per-photo caption inputs for Card 01, Card 02 & Card 03 */}
-                  {isMultiStage3D && content.galleryUrls.length > 0 && (
+                  {(isCard01 || isCard02 || isCard03) && content.galleryUrls.length > 0 && (
                     <div className="space-y-2 pt-2">
                       <p className="text-[11px] font-semibold text-slate-600">
                         {isCard03
@@ -1825,6 +2369,26 @@ function EditorContent({ invitationId }: { invitationId: string }) {
                     </div>
                   )}
 
+                  {isChristmasQuartet && (
+                    <label className="flex items-center gap-2 text-xs text-slate-700 cursor-pointer pt-1">
+                      <input
+                        type="checkbox"
+                        checked={Boolean(content.christmasQuartet09?.useFallbackIllustrations)}
+                        onChange={(e) =>
+                          triggerDirty({
+                            ...content,
+                            christmasQuartet09: {
+                              ...content.christmasQuartet09,
+                              useFallbackIllustrations: e.target.checked,
+                            },
+                          })
+                        }
+                        className="rounded border-slate-300 text-rose-600 focus:ring-rose-200"
+                      />
+                      <span>Trộn thêm tranh minh họa mùa đông khi ít ảnh tải lên</span>
+                    </label>
+                  )}
+
                   <p className="text-[11px] text-slate-400">
                     Giới hạn mỗi ảnh &lt; 20MB. Hỗ trợ định dạng JPG, PNG, WebP.
                   </p>
@@ -1869,14 +2433,28 @@ function EditorContent({ invitationId }: { invitationId: string }) {
                     <Volume2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                     <div className="space-y-1">
                       <p className="font-bold">
-                        {isCard03
+                        {isChristmasQuartet
+                          ? "Thiệp #14 đã có sẵn nhạc nền mặc định:"
+                          : isBirthdayCard70
+                          ? "Thiệp #15 đã có sẵn nhạc nền mặc định:"
+                          : isCard03
                           ? "Thiệp #03 đã có sẵn nhạc nền mặc định:"
                           : isCard02
                           ? "Thiệp #02 đã có sẵn nhạc nền mặc định:"
                           : "Thiệp #01 đã có sẵn nhạc nền mặc định:"}
                       </p>
                       <p className="text-emerald-800 leading-relaxed text-[11px]">
-                        Bản &ldquo;{isCard03 ? "Giai điệu Thiệp #03" : isCard02 ? "Giai điệu Thiệp #01 & #02" : "Giai điệu Thiệp đầu tiên"}&rdquo; sẽ phát xuyên suốt thiệp. Bạn có thể đổi sang nhạc có sẵn khác hoặc tải lên bài hát riêng (MP3, WAV hoặc video tách âm tối đa 8 phút).
+                        Bản &ldquo;
+                        {isChristmasQuartet
+                          ? "Chuông Giáng Sinh"
+                          : isBirthdayCard70
+                          ? "Hộp nhạc Lãng mạn"
+                          : isCard03
+                          ? "Giai điệu Thiệp #03"
+                          : isCard02
+                          ? "Giai điệu Thiệp #01 & #02"
+                          : "Giai điệu Thiệp đầu tiên"}
+                        &rdquo; sẽ phát xuyên suốt thiệp. Bạn có thể đổi sang nhạc có sẵn khác hoặc tải lên bài hát riêng (MP3, WAV hoặc video tách âm tối đa 8 phút).
                       </p>
                     </div>
                   </div>
@@ -1928,29 +2506,51 @@ function EditorContent({ invitationId }: { invitationId: string }) {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     {[
                       {
-                        label: isCard03
+                        label: isChristmasQuartet
+                          ? "Chuông Giáng Sinh (Gốc)"
+                          : isBirthdayCard70
+                          ? "Hộp nhạc Lãng mạn (Gốc)"
+                          : isCard03
                           ? "Giai điệu Thiệp #03 (Gốc)"
                           : isCard02
                           ? "Giai điệu Thiệp #02 (Gốc)"
                           : "Giai điệu Thiệp đầu tiên",
-                        url: isCard03
+                        url: isChristmasQuartet
+                          ? CHRISTMAS_QUARTET_DEFAULT_BGM_URL
+                          : isBirthdayCard70
+                          ? BIRTHDAY_CARD_70_DEFAULT_BGM_URL
+                          : isCard03
                           ? CARD03_DEFAULT_BGM_URL
                           : isCard02
                           ? CARD02_DEFAULT_BGM_URL
                           : CARD01_DEFAULT_BGM_URL,
                       },
-                      {
-                        label: "Hộp nhạc Lãng mạn",
-                        url: "/audio/romantic-musicbox.wav",
-                      },
+                      ...(isBirthdayCard70
+                        ? [
+                            {
+                              label: "Giai điệu Thiệp #01 & #02",
+                              url: CARD01_DEFAULT_BGM_URL,
+                            },
+                          ]
+                        : [
+                            {
+                              label: "Hộp nhạc Lãng mạn",
+                              url: "/audio/romantic-musicbox.wav",
+                            },
+                          ]),
                       {
                         label: "Piano Kỷ niệm",
                         url: "/audio/piano-memories.wav",
                       },
-                      {
-                        label: "Chuông Giáng Sinh",
-                        url: "/audio/christmas-bell.wav",
-                      },
+                      isChristmasQuartet
+                        ? {
+                            label: "Giai điệu Thiệp #01 & #02",
+                            url: CARD01_DEFAULT_BGM_URL,
+                          }
+                        : {
+                            label: "Chuông Giáng Sinh",
+                            url: "/audio/christmas-bell.wav",
+                          },
                     ].map((preset) => {
                       const active = content.features?.backgroundMusicUrl === preset.url;
                       return (
@@ -2408,6 +3008,95 @@ function EditorContent({ invitationId }: { invitationId: string }) {
             </div>
           )}
 
+          {/* Christmas Quartet 09 Stage Preview Switcher */}
+          {isChristmasQuartet && (
+            <div className="mb-3 flex flex-wrap items-center justify-center gap-1.5 w-full max-w-[375px]">
+              {(
+                [
+                  { id: "card-9", label: "1. Lịch xé" },
+                  { id: "card-13", label: "2. Cây thông" },
+                  { id: "card-21", label: "3. Bưu thiếp" },
+                  { id: "card-25", label: "4. Vũ trụ tuyết" },
+                ] as { id: ChristmasQuartetStage; label: string }[]
+              ).map((s) => (
+                <button
+                  key={s.id}
+                  type="button"
+                  onClick={() => {
+                    setChristmasQuartetAutoDemo(false);
+                    setChristmasQuartetPreviewStage(s.id);
+                  }}
+                  className={`px-2.5 py-1 rounded-full text-[11px] font-semibold transition ${
+                    christmasQuartetPreviewStage === s.id && !christmasQuartetAutoDemo
+                      ? "bg-rose-600 text-white shadow-sm"
+                      : "bg-slate-800 text-slate-300 hover:bg-slate-700"
+                  }`}
+                >
+                  {s.label}
+                </button>
+              ))}
+              <button
+                type="button"
+                onClick={() => {
+                  setChristmasQuartetPreviewStage("card-9");
+                  setChristmasQuartetAutoDemo((v) => !v);
+                }}
+                className={`px-2.5 py-1 rounded-full text-[11px] font-semibold transition ${
+                  christmasQuartetAutoDemo
+                    ? "bg-emerald-600 text-white shadow-sm"
+                    : "bg-slate-800 text-emerald-300 border border-emerald-500/40 hover:bg-slate-700"
+                }`}
+              >
+                {christmasQuartetAutoDemo ? "⏹ Dừng tự chạy" : "▶ Tự chạy"}
+              </button>
+            </div>
+          )}
+
+          {/* Birthday Card 70 Stage Preview Switcher */}
+          {isBirthdayCard70 && (
+            <div className="mb-3 flex flex-wrap items-center justify-center gap-1.5 w-full max-w-[375px]">
+              {(
+                [
+                  { id: "cube", label: "1. Khối ảnh" },
+                  { id: "cake", label: "2. Bánh kem" },
+                  { id: "cutting", label: "3. Cắt bánh" },
+                  { id: "letter", label: "4. Bức thư" },
+                  { id: "celebrate", label: "5. Polaroid" },
+                ] as { id: BirthdayCard70Stage; label: string }[]
+              ).map((s) => (
+                <button
+                  key={s.id}
+                  type="button"
+                  onClick={() => {
+                    setBirthdayCard70AutoDemo(false);
+                    setBirthdayCard70PreviewStage(s.id);
+                  }}
+                  className={`px-2.5 py-1 rounded-full text-[11px] font-semibold transition ${
+                    birthdayCard70PreviewStage === s.id && !birthdayCard70AutoDemo
+                      ? "bg-rose-600 text-white shadow-sm"
+                      : "bg-slate-800 text-slate-300 hover:bg-slate-700"
+                  }`}
+                >
+                  {s.label}
+                </button>
+              ))}
+              <button
+                type="button"
+                onClick={() => {
+                  setBirthdayCard70PreviewStage("cube");
+                  setBirthdayCard70AutoDemo((v) => !v);
+                }}
+                className={`px-2.5 py-1 rounded-full text-[11px] font-semibold transition ${
+                  birthdayCard70AutoDemo
+                    ? "bg-emerald-600 text-white shadow-sm"
+                    : "bg-slate-800 text-emerald-300 border border-emerald-500/40 hover:bg-slate-700"
+                }`}
+              >
+                {birthdayCard70AutoDemo ? "⏹ Dừng tự chạy" : "▶ Tự chạy"}
+              </button>
+            </div>
+          )}
+
           {/* Card preview wrapper */}
           <div className="w-full max-w-[375px] shrink-0 bg-white rounded-[40px] shadow-2xl border-[8px] border-slate-800 overflow-hidden flex flex-col relative">
             <div className="h-6 shrink-0 bg-slate-900 flex items-center justify-center">
@@ -2427,10 +3116,22 @@ function EditorContent({ invitationId }: { invitationId: string }) {
                 slug={invitationMeta.templateSlug}
                 templateSlug={invitationMeta.templateSlug}
                 isPreview={true}
-                autoDemo={(isCard01 && card01AutoDemo) || (isCard02 && card02AutoDemo) || (isCard03 && card03AutoDemo)}
+                autoDemo={
+                  (isCard01 && card01AutoDemo) ||
+                  (isCard02 && card02AutoDemo) ||
+                  (isCard03 && card03AutoDemo) ||
+                  (isChristmasQuartet && christmasQuartetAutoDemo) ||
+                  (isBirthdayCard70 && birthdayCard70AutoDemo)
+                }
                 card01Stage={isCard01 ? card01PreviewStage : undefined}
                 card02Stage={isCard02 ? card02PreviewStage : undefined}
                 card03Stage={isCard03 ? card03PreviewStage : undefined}
+                christmasQuartetStage={
+                  isChristmasQuartet ? christmasQuartetPreviewStage : undefined
+                }
+                birthdayCard70Stage={
+                  isBirthdayCard70 ? birthdayCard70PreviewStage : undefined
+                }
               />
             </div>
           </div>

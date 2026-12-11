@@ -1,0 +1,33 @@
+{
+  "manifestVersion": 1,
+  "id": "birthday-card-70",
+  "name": "Thiệp Sinh Nhật: Khối Ảnh 3D & Bánh Kem (Card 70)",
+  "version": "1.0.0",
+  "configVersion": 1,
+  "sourceCards": ["70"],
+  "photoCards": ["70"],
+  "description": "Thiệp sinh nhật 3D hoàn chỉnh từ Card 70: Khối lập phương ảnh đôi xoay 3D -> Bánh kem 2 tầng phủ ảnh & thổi nến -> Vuốt cắt bánh tách 8 lát 3D -> Thư giấy xé viền gõ chữ -> Pháo tim sao & đường hầm Polaroid 3D. Tối ưu responsive mượt mà trên cả điện thoại và máy tính.",
+  "tags": [
+    "Thiệp hoàn chỉnh",
+    "1-folder",
+    "sinh nhật",
+    "bánh kem",
+    "khối ảnh 3d",
+    "polaroid",
+    "card 70",
+    "responsive"
+  ],
+  "status": "approved",
+  "thumbnail": "./preview/thumbnail.webp",
+  "fallback": "./preview/fallback.svg",
+  "portable": true,
+  "peerDependencies": [
+    "react",
+    "react-dom",
+    "three",
+    "@react-three/fiber",
+    "@react-three/drei",
+    "lucide-react"
+  ],
+  "licenses": ["MIT"]
+}

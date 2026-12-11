@@ -470,6 +470,50 @@ export const TEMPLATES_REGISTRY: Record<string, TemplateMeta> = {
     },
     blocks: ["cover", "intro_message", "response_question", "footer_cta"],
   },
+  "christmas-quartet-09": {
+    slug: "christmas-quartet-09",
+    title: "Thiệp 9: Lịch Kỷ Niệm & Vũ Trụ Tuyết Santa (Card 9 • 13 • 21 • 25) 🎄",
+    occasionKey: "love",
+    occasionTitle: "Giáng sinh & Kỷ niệm",
+    description:
+      "Thiệp Giáng Sinh 4 màn đồng bộ: Lịch xé đếm ngược trái tim (Card 9) → Cây thông ASCII 3D (Card 13) → Bưu thiếp Ông Già Noel mở dấu bưu điện (Card 21) → Vũ trụ lời chúc & ảnh kỷ niệm tuyết rơi 3D (Card 25). Hỗ trợ thêm ảnh, sửa nội dung chữ, chọn chủ đề màu & nhạc nền.",
+    isPremium: false,
+    badge: "4 Màn Noel 3D",
+    icon: "🎄",
+    theme: {
+      name: "Christmas Quartet 09",
+      style: "Lịch Xé 3D · Cây Thông ASCII · Bưu Thiếp Santa · Vũ Trụ Tuyết",
+      background: "#05162d",
+      foreground: "#ffffff",
+      accent: "#ff2e4c",
+      muted: "#4cc9ff",
+      cardBg: "#142342",
+      fontFamily: "sans",
+    },
+    blocks: ["cover", "intro_message", "gallery", "music_control", "footer_cta"],
+  },
+  "birthday-card-70": {
+    slug: "birthday-card-70",
+    title: "Thiệp 15: Thiệp Sinh Nhật – Khối Ảnh 3D & Bánh Kem (Card 70) 🎂",
+    occasionKey: "birthday",
+    occasionTitle: "Sinh nhật",
+    description:
+      "Thiệp sinh nhật 5 màn 3D tương tác: Khối lập phương ảnh đôi xoay 3D → Bánh kem 2 tầng phủ ảnh & thổi nến → Vuốt cắt bánh tách 8 lát 3D → Thư giấy xé viền gõ chữ → Pháo tim sao & đường hầm Polaroid 3D. Hỗ trợ sửa chữ, thêm ảnh kỷ niệm, chọn chủ đề màu & nhạc nền.",
+    isPremium: false,
+    badge: "5 Màn Sinh Nhật 3D",
+    icon: "🎂",
+    theme: {
+      name: "Birthday Card 70",
+      style: "Khối Ảnh 3D · Bánh Kem Thổi Nến · Cắt Bánh · Thư & Polaroid",
+      background: "#fde8ea",
+      foreground: "#6b1c2a",
+      accent: "#b83c4c",
+      muted: "#f17a96",
+      cardBg: "#fff7f7",
+      fontFamily: "sans",
+    },
+    blocks: ["cover", "intro_message", "gallery", "music_control", "footer_cta"],
+  },
 };
 
 export interface UserTemplateSequenceEntry {
@@ -479,6 +523,7 @@ export interface UserTemplateSequenceEntry {
   cleanTitle: string;
   badge: string;
   sourceFile: string;
+  isLocked?: boolean;
 }
 
 /**
@@ -591,6 +636,24 @@ export const USER_TEMPLATE_SEQUENCE: readonly UserTemplateSequenceEntry[] = [
     badge: "Mẫu #13 · Christmas 3D",
     sourceFile: "public/templates/thiep-xmas.html",
   },
+  {
+    slug: "christmas-quartet-09",
+    number: 14,
+    code: "#14",
+    cleanTitle: "Lịch Kỷ Niệm & Vũ Trụ Tuyết Santa (4 Màn 3D) 🎄",
+    badge: "Mẫu #14 · 4 Màn Noel 3D",
+    sourceFile: "src/components/cards/christmas-quartet-09/ChristmasQuartetPlayer.tsx",
+    isLocked: false,
+  },
+  {
+    slug: "birthday-card-70",
+    number: 15,
+    code: "#15",
+    cleanTitle: "Thiệp Sinh Nhật: Khối Ảnh 3D & Bánh Kem 🎂",
+    badge: "Mẫu #15 · Sinh Nhật 3D",
+    sourceFile: "src/components/cards/birthday-card-70/BirthdayCard70Player.tsx",
+    isLocked: false,
+  },
 ];
 
 export const LAUNCHING_SOON_CARD_LABEL = "Ra mắt 24/11";
@@ -607,7 +670,10 @@ for (const [slug, meta] of Object.entries(TEMPLATES_REGISTRY)) {
     meta.displayOrder = userEntry.number;
     meta.numberCode = userEntry.code;
     meta.defaultHidden = false;
-    meta.isLocked = userEntry.number > OPEN_TEMPLATE_COUNT;
+    meta.isLocked =
+      typeof userEntry.isLocked === "boolean"
+        ? userEntry.isLocked
+        : userEntry.number > OPEN_TEMPLATE_COUNT;
     meta.launchDateLabel = meta.isLocked ? LAUNCHING_SOON_CARD_LABEL : undefined;
     meta.sourceFile = userEntry.sourceFile;
     meta.title = `${userEntry.code} · ${userEntry.cleanTitle}`;
@@ -1251,6 +1317,90 @@ export function getTemplateDemoContent(slug: string): InvitationContent {
         responseQuestion: {
           question: "Mở nơ hộp quà bí mật đêm Noel chưa nè?",
           options: ["Mở ngay thôi! 🎁", "Hồi hộp quá đi à!"],
+        },
+        blocks: meta.blocks.map((type, i) => ({ id: `blk_${i}`, type: type as any, enabled: true })),
+      };
+
+    case "christmas-quartet-09":
+      return {
+        schemaVersion: 1,
+        occasionKey: "love",
+        locale: "vi-VN",
+        title: "MERRY CHRISTMAS",
+        subtitle: "A WINTER NIGHT, WRITTEN IN LIGHT",
+        people: [
+          { role: "sender", displayName: "Santa Claus 🎅" },
+          { role: "recipient", displayName: "MINH ANH" },
+        ],
+        message:
+          "🎄 ❤️ Chúc bạn một mùa Giáng sinh an lành, luôn vui vẻ, hạnh phúc và được yêu thương thật nhiều. Mong mọi điều dịu dàng nhất sẽ đến với bạn trong đêm Noel ấm áp này. Merry Christmas! 🎁 ✨",
+        loveMessages: [
+          "Giáng sinh vui vẻ",
+          "Giáng sinh an lành",
+          "Yêu thương mùa Giáng sinh",
+          "Merry Christmas",
+        ],
+        coverImageUrl: "/cards/christmas-quartet-09/cover.webp",
+        galleryUrls: [],
+        privacy: { mode: "UNLISTED", allowIndexing: false },
+        features: {
+          rsvp: false,
+          guestbook: false,
+          backgroundMusicUrl: "/audio/christmas-bell.wav",
+        },
+        christmasQuartet09: {
+          greetingTitle: "Gửi người thương mến,",
+          holdHintText: "Giữ vào con dấu để mở thư",
+          theme: "classic-holiday",
+          snowEnabled: true,
+          useFallbackIllustrations: false,
+          card9StartDate: "2026-12-21",
+          card9TargetDate: "2026-12-25",
+          card9TargetLabel: "Giáng Sinh An Lành",
+          card9FinalMessage: "",
+          card13TitleText: "",
+          card13SubtitleText: "",
+          card13AsciiCharset: "classic",
+        },
+        blocks: meta.blocks.map((type, i) => ({ id: `blk_${i}`, type: type as any, enabled: true })),
+      };
+
+    case "birthday-card-70":
+      return {
+        schemaVersion: 1,
+        occasionKey: "birthday",
+        locale: "vi-VN",
+        title: "Happy birthday bé iu",
+        subtitle: "Chúc mừng sinh nhật rực rỡ & ngọt ngào",
+        people: [
+          { role: "celebrant", displayName: "Minh Anh" },
+          { role: "sender", displayName: "Người thương" },
+        ],
+        message:
+          "Em yêu của anh. Em là một cô gái rất đặc biệt. Anh luôn thầm cảm ơn vì em đã đến trong cuộc đời anh! Anh luôn muốn em có tất cả mọi điều tốt đẹp nhất trên thế giới này. Chúc em tuổi mới thật rạng rỡ, bình an và mãi hạnh phúc bên anh nhé!",
+        coverImageUrl: "/previews/birthday-card-70.webp",
+        galleryUrls: [],
+        privacy: { mode: "UNLISTED", allowIndexing: false },
+        features: {
+          rsvp: false,
+          guestbook: false,
+          backgroundMusicUrl: "/audio/romantic-musicbox.wav",
+        },
+        birthdayCard70: {
+          introTitle: "",
+          cakeHeadlineTop: "Happy",
+          cakeHeadlineBottom: "Birthday",
+          cubeHintText: "Chạm khối ảnh để mở • Kéo để xoay",
+          blowButtonText: "Thổi nến",
+          cutPromptText: "Vuốt xuyên qua bánh 3 nhát để cắt",
+          letterTitle: "Happy birthday",
+          replayButtonText: "Xem lại từ đầu",
+          theme: "blush-ruby-classic",
+          typingSpeed: 24,
+          cutsRequired: 3,
+          cubeAutoPeek: false,
+          showDecorStickers: true,
+          showPartyHat: true,
         },
         blocks: meta.blocks.map((type, i) => ({ id: `blk_${i}`, type: type as any, enabled: true })),
       };

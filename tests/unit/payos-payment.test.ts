@@ -64,6 +64,8 @@ describe("PayOS Payment Integration Unit Tests", () => {
       "card-02-second-gift",
       "card-03-third-gift",
       "thiep-3",
+      "christmas-quartet-09",
+      "birthday-card-70",
     ]);
 
     for (const item of ALL_CATALOG_PRODUCTS) {
